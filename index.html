@@ -16,8 +16,8 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="신학기와 방학마다 우리 아이 학습 시간표를 쉽게 만들고, 활동 사진은 내 구글 드라이브에, 배움 기록은 학기 말 성장 포트폴리오로 모으는 학습 관리 앱">
-  <meta name="theme-color" content="#D8E2D9">
+  <meta name="description" content="신학기와 방학마다 우리 아이 학습 시간표를 쉽게 만들고, 활동 사진은 내 구글 드라이브에, 학습 기록은 학기 말 성장 포트폴리오로 모으는 학습 관리 앱">
+  <meta name="theme-color" content="#F4F5F2">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -52,7 +52,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png?v=20261224">
 
   <meta property="og:title" content="아이시간표 · 신학기·방학 학습관리와 성장앨범">
-  <meta property="og:description" content="신학기와 방학마다 우리 아이 학습 시간표를 쉽게 만들고, 활동 사진은 내 구글 드라이브에, 배움 기록은 학기 말 성장 포트폴리오로 모으는 학습 관리 앱">
+  <meta property="og:description" content="신학기와 방학마다 우리 아이 학습 시간표를 쉽게 만들고, 활동 사진은 내 구글 드라이브에, 학습 기록은 학기 말 성장 포트폴리오로 모으는 학습 관리 앱">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nestapp.life/">
   <meta property="og:image" content="https://nestapp.life/og-image.png?v=20261224">
@@ -136,7 +136,7 @@
     /* 앱이 뜨기 전 첫 장. 색과 크기는 NestLoadingScreen의 DayPoster와 같다. */
     html,
     body {
-      background: #D8E2D9;
+      background: #F4F5F2;
       color-scheme: light;
     }
 
@@ -157,13 +157,14 @@
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      background: #FDFDFA;
+      background: #FFFFFF;
+      border: 1px solid #D6DCD5;
       border-top: 12px solid #1B201D;
       border-radius: 2px;
       box-shadow:
-        0 3px 0 -1px #FDFDFA, 0 3px 0 0 #B0BFB3,
-        0 6px 0 -2px #FDFDFA, 0 6px 0 -1px #B0BFB3,
-        0 22px 34px -14px rgba(27, 32, 29, 0.32);
+        0 3px 0 -1px #FFFFFF, 0 3px 0 0 #ACB4AD,
+        0 6px 0 -2px #FFFFFF, 0 6px 0 -1px #ACB4AD,
+        0 22px 34px -14px rgba(27, 32, 29, 0.22);
     }
 
     #splash .head {
@@ -190,7 +191,7 @@
     #splash .name {
       margin: 0 16px;
       padding: 11px 0 13px;
-      border-top: 1px solid #B0BFB3;
+      border-top: 1px solid #D6DCD5;
       text-align: center;
       font-size: 15px;
     }
