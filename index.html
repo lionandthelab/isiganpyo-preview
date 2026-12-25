@@ -17,7 +17,7 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="신학기와 방학마다 우리 아이 학습 시간표를 쉽게 만들고, 활동 사진은 내 구글 드라이브에, 배움 기록은 학기 말 성장 포트폴리오로 모으는 학습 관리 앱">
-  <meta name="theme-color" content="#FDFBF7">
+  <meta name="theme-color" content="#D8E2D9">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -35,7 +35,15 @@
   <link rel="preconnect" href="https://avursvhmilcsssabqtkx.supabase.co" crossorigin="">
   <link rel="dns-prefetch" href="https://avursvhmilcsssabqtkx.supabase.co">
 
-  <!-- Pretendard Variable for clean, legible Korean UI typography -->
+  <!--
+    Flutter(CanvasKit)는 CSS 글꼴을 읽지 않으므로 앱 화면의 서체는 앱에 들어
+    있다(pubspec.yaml). 여기서 받는 글꼴은 브라우저가 직접 그리는 자리에 쓴다.
+    - Hahmlet: 앱이 뜨기 전 첫 장(#splash)의 날짜와 이름. 쓰는 글자만 받는다.
+    - Pretendard Variable: 앨범 영상 내보내기의 캔버스 글자.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;900&amp;display=swap&amp;text=0123456789%EC%9B%94%EC%9D%BC%ED%99%94%EC%88%98%EB%AA%A9%EA%B8%88%ED%86%A0%EC%9A%94%EC%95%84%EC%9D%B4%EC%8B%9C%EA%B0%84%ED%91%9C">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
   <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -125,6 +133,68 @@
   </style>
   <!-- 스플래시 생성기가 위 style을 통째로 다시 쓰므로 따로 둔다. -->
   <style>
+    /* 앱이 뜨기 전 첫 장. 색과 크기는 NestLoadingScreen의 DayPoster와 같다. */
+    html,
+    body {
+      background: #D8E2D9;
+      color-scheme: light;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #1B201D;
+      font-family: 'Hahmlet', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    #splash .leaf {
+      width: 208px;
+      height: 268px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      background: #FDFDFA;
+      border-top: 12px solid #1B201D;
+      border-radius: 2px;
+      box-shadow:
+        0 3px 0 -1px #FDFDFA, 0 3px 0 0 #B0BFB3,
+        0 6px 0 -2px #FDFDFA, 0 6px 0 -1px #B0BFB3,
+        0 22px 34px -14px rgba(27, 32, 29, 0.32);
+    }
+
+    #splash .head {
+      display: flex;
+      justify-content: space-between;
+      margin: 0;
+      padding: 14px 16px 0;
+      font-size: 17px;
+    }
+
+    #splash .day {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      font-size: 132px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    #splash .sun { color: #B02B18; }
+    #splash .sat { color: #2A4878; }
+
+    #splash .name {
+      margin: 0 16px;
+      padding: 11px 0 13px;
+      border-top: 1px solid #B0BFB3;
+      text-align: center;
+      font-size: 15px;
+    }
+
     /* Ensure Google Drive Picker modal always renders above Flutter modal layers */
     .picker-dialog,
     .picker-dialog-bg {
@@ -140,11 +210,32 @@
   </script>
 </head>
 <body>
-  <picture id="splash">
-      <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
-      <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
-      <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
-  </picture>
+  <div id="splash" aria-hidden="true">
+    <div class="leaf">
+      <p class="head"><span id="splash-month"></span><span id="splash-weekday"></span></p>
+      <div class="day" id="splash-day"></div>
+      <p class="name">아이시간표</p>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var now = new Date();
+      var weekday = now.getDay();
+      var tone = weekday === 0 ? 'sun' : weekday === 6 ? 'sat' : '';
+      document.getElementById('splash-month').textContent = (now.getMonth() + 1) + '월';
+      var name = document.getElementById('splash-weekday');
+      name.textContent = '일월화수목금토'.charAt(weekday) + '요일';
+      name.className = tone;
+      var day = document.getElementById('splash-day');
+      day.textContent = now.getDate();
+      day.className = 'day ' + tone;
+      // 앱이 첫 화면을 그리면 물러난다.
+      window.addEventListener('flutter-first-frame', function() {
+        var splash = document.getElementById('splash');
+        if (splash) splash.remove();
+      });
+    })();
+  </script>
   
   <!-- PWA install prompt capture -->
   <script>
